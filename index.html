@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IT-Специалисты: Управление кадровым составом</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>IT-Специалисты</h1>
+            <p>Управление кадровым составом IT-компании</p>
+        </header>
+
+        <main>
+            <section class="form-section">
+                <div class="form-header">
+                    <h2>Добавить нового сотрудника</h2>
+                    <button type="button" id="clearForm" class="btn-secondary">Очистить форму</button>
+                </div>
+                <form id="employeeForm">
+                    <div class="form-group">
+                        <label for="employeeType">Тип сотрудника:</label>
+                        <select id="employeeType" required>
+                            <option value="" disabled selected>Выберите тип</option>
+                            <option value="developer">Разработчик</option>
+                            <option value="designer">Дизайнер</option>
+                        </select>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="firstName">Имя:</label>
+                            <input type="text" id="firstName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="lastName">Фамилия:</label>
+                            <input type="text" id="lastName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="age">Возраст:</label>
+                            <input type="number" id="age" min="18" max="80" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="department">Отдел:</label>
+                            <input type="text" id="department" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email:</label>
+                            <input type="email" id="email" required>
+                        </div>
+                        <div class="form-group checkbox-group">
+                            <input type="checkbox" id="remoteWork">
+                            <label for="remoteWork">Удаленная работа</label>
+                        </div>
+                    </div>
+
+                    <!-- Поля для разработчика -->
+                    <div id="developerFields" class="special-fields">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="programmingLanguage">Язык программирования:</label>
+                                <input type="text" id="programmingLanguage">
+                            </div>
+                            <div class="form-group">
+                                <label for="experienceLevel">Уровень опыта:</label>
+                                <select id="experienceLevel">
+                                    <option value="junior">Junior</option>
+                                    <option value="middle">Middle</option>
+                                    <option value="senior">Senior</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Поля для дизайнера -->
+                    <div id="designerFields" class="special-fields">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="designTool">Основной инструмент:</label>
+                                <select id="designTool">
+                                    <option value="Figma">Figma</option>
+                                    <option value="Adobe XD">Adobe XD</option>
+                                    <option value="Sketch">Sketch</option>
+                                    <option value="Photoshop">Photoshop</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="specialization">Специализация:</label>
+                                <input type="text" id="specialization">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-buttons">
+                        <button type="submit" class="btn-primary">Сохранить сотрудника</button>
+                    </div>
+                </form>
+            </section>
+
+            <section class="table-section">
+                <div class="table-header">
+                    <h2>Список сотрудников</h2>
+                    <div class="table-controls">
+                        <input type="text" id="searchInput" placeholder="Поиск сотрудников...">
+                        <button id="clearAll" class="btn-danger">Очистить все</button>
+                    </div>
+                </div>
+                <div class="table-container">
+                    <table id="employeesTable">
+                        <thead>
+                            <tr>
+                                <th class="type-col">Тип</th>
+                                <th class="name-col">Имя</th>
+                                <th class="name-col">Фамилия</th>
+                                <th class="age-col">Возраст</th>
+                                <th class="department-col">Отдел</th>
+                                <th class="email-col">Email</th>
+                                <th class="remote-col">Удаленная работа</th>
+                                <th class="specific-col">Специфические данные</th>
+                                <th class="actions-col">Действия</th>
+                            </tr>
+                        </thead>
+                        <tbody id="employeesTableBody">
+                            <!-- Данные будут загружены через JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+                <div class="table-footer">
+                    <div class="employee-count">
+                        Всего сотрудников: <span id="employeeCount">0</span>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Подключение скрипта с атрибутом defer -->
+    <script src="script.js" defer></script>
+</body>
+
+</html>
